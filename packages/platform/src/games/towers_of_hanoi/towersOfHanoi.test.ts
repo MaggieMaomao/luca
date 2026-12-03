@@ -3,9 +3,18 @@
 // Run with: node --experimental-strip-types src/games/towers_of_hanoi/towersOfHanoi.test.ts
 
 import {
-  newPuzzle, applyMove, isSolved, isLoss, canPlace, isLegal,
-  disksOnC, moveCount, optimalMoveCount, progress,
-  type Peg, type HanoiState, type HanoiMove,
+  newPuzzle,
+  applyMove,
+  isSolved,
+  isLoss,
+  canPlace,
+  isLegal,
+  disksOnC,
+  moveCount,
+  optimalMoveCount,
+  progress,
+  type Peg,
+  type HanoiMove,
 } from './towersOfHanoi.ts'
 
 // ── Test framework (minimal, no deps) ─────────────────────────
@@ -35,15 +44,6 @@ function assertEqual<T>(actual: T, expected: T, label?: string) {
 
 function assertTrue(cond: boolean, label = 'should be true') {
   if (!cond) throw new Error(label)
-}
-
-function assertThrows(fn: () => void, expectedSubstring: string) {
-  let thrown: Error | null = null
-  try { fn() } catch (e) { thrown = e instanceof Error ? e : new Error(String(e)) }
-  if (!thrown) throw new Error(`expected throw containing "${expectedSubstring}", got no throw`)
-  if (!thrown.message.includes(expectedSubstring)) {
-    throw new Error(`expected throw containing "${expectedSubstring}", got "${thrown.message}"`)
-  }
 }
 
 // ── newPuzzle ─────────────────────────────────────────────────
@@ -221,8 +221,9 @@ test('disks on B (wrong destination) not won', () => {
   s = applyMove(s, { from: 'B', to: 'C' })  // C=[2,1]
   s = applyMove(s, { from: 'A', to: 'B' })  // B=[3]
   s = applyMove(s, { from: 'C', to: 'A' })  // A=[1]
-  s = applyMove(s, { from: 'C', to: 'B' })  // B=[3,1]... wait this is invalid
-  // This is getting complex; just verify the algorithm is correct
+  s = applyMove(s, { from: 'C', to: 'B' })  // B=[3,1]
+  // The puzzle is only won when every disk sits on peg A.
+  assertTrue(!isSolved(s))
 })
 
 // ── isLoss ───────────────────────────────────────────────────

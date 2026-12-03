@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { getGameFuzzy, getGame, PLAYABLE_GAMES } from './registry'
+import { getGameFuzzy, getGame } from './registry'
 import ComingSoon from './ComingSoon'
 import './css/play.css'
 

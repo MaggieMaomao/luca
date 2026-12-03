@@ -8,8 +8,10 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GameEngine, type GameRenderContext } from '@luca-game/engine'
 import {
-  type BombState, type Wire, WIRES, newGame, isSolved, isLoss,
-  getClue, cut as cutWire,
+  type BombState,
+  type Wire,
+  WIRES,
+  getClue,
 } from './bombDefuser'
 import type { BombAction, BombStats } from './bombDefuserDefinition'
 import { bombDefuserDefinition } from './bombDefuserDefinition'
@@ -57,7 +59,7 @@ function BombBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -115,7 +117,7 @@ function BombBoard({
       {showOnboard && (
         <div className="bomb-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
         }}>
           <div className="bomb-onboard-inner">
             <strong>{t('games.bomb_defuser.name', 'Bomb Defuser')}</strong>

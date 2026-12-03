@@ -4,8 +4,13 @@ import type {
   GameDefinition, GameStats, GameTransition,
 } from '@luca-game/engine'
 import {
-  type MastermindState, type Code, type Color, type Feedback,
-  newGame, isSolved, isLoss, scoreGuess, submitGuess,
+  type MastermindState,
+  type Code,
+  type Color,
+  newGame,
+  isSolved,
+  isLoss,
+  submitGuess,
 } from './mastermind'
 import { getGame } from '../../registry'
 

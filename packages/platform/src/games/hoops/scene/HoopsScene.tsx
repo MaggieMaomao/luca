@@ -6,8 +6,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import {
-  CanvasTexture, SRGBColorSpace, RepeatWrapping,
-  type Group, type Mesh, type MeshBasicMaterial, type MeshStandardMaterial, type MeshPhysicalMaterial, type Sprite, type Texture,
+  CanvasTexture,
+  SRGBColorSpace,
+  RepeatWrapping,
+  type Group,
+  type Mesh,
+  type MeshBasicMaterial,
+  type MeshPhysicalMaterial,
+  type Sprite,
+  type Texture,
 } from 'three'
 import type { EventBus } from '@luca-game/engine/action'
 import { Court } from './Court'

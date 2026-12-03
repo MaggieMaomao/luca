@@ -7,8 +7,10 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GameEngine, type GameRenderContext } from '@luca-game/engine'
 import {
-  type Board, type SlidingMove, isAdjacent, rcToIdx,
-  correctTiles, manhattanDistance, toRows,
+  type Board,
+  isAdjacent,
+  correctTiles,
+  manhattanDistance,
 } from './slidingBlocks'
 import type { SlidingAction, SlidingStats } from './slidingBlocksDefinition'
 import { slidingBlocksDefinition } from './slidingBlocksDefinition'
@@ -54,7 +56,7 @@ function SlidingBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -76,7 +78,7 @@ function SlidingBoard({
       {showOnboard && (
         <div className="sliding-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
         }}>
           <div className="sliding-onboard-inner">
             <strong>{t('games.sliding_blocks.name', 'Sliding Blocks')}</strong>

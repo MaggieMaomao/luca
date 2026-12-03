@@ -43,7 +43,7 @@ function FloodBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -61,7 +61,7 @@ function FloodBoard({
       {showOnboard && (
         <div className="ff-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ }
         }}>
           <div className="ff-onboard-inner">
             <strong>{t("games.floodfill.name", "Floodfill")}</strong>

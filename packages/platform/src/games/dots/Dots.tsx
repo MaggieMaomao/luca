@@ -42,7 +42,7 @@ function DotsBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -65,7 +65,7 @@ function DotsBoard({
       {showOnboard && (
         <div className="dots-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ }
         }}>
           <div className="dots-onboard-inner">
             <strong>{t("games.dots.name", "Dots")}</strong>

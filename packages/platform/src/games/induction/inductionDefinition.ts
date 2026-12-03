@@ -4,8 +4,9 @@ import type {
   GameDefinition, GameStats, GameTransition,
 } from '@luca-game/engine'
 import {
-  type InductionState, type Sequence,
-  newState, attempt,
+  type InductionState,
+  newState,
+  attempt,
 } from './induction'
 import { getGame } from '../../registry'
 

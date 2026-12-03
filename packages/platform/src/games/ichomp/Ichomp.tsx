@@ -9,7 +9,10 @@ import { useTranslation } from 'react-i18next'
 import { GameEngine, type GameRenderContext } from '@luca-game/engine'
 import {
   type IchompState,
-  isLegal, isWin, isLoss, isGameOver, remainingCount,
+  isLegal,
+  isWin,
+  isGameOver,
+  remainingCount,
 } from './ichomp'
 import type { IchompAction, IchompStats } from './ichompDefinition'
 import { ichompDefinition } from './ichompDefinition'
@@ -49,7 +52,7 @@ function IchompBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -70,7 +73,7 @@ function IchompBoard({
       {showOnboard && (
         <div className="ich-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
         }}>
           <div className="ich-onboard-inner">
             <strong>{t('games.ichomp.name', 'iChomp')}</strong>

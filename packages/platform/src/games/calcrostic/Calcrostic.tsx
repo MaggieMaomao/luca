@@ -5,7 +5,8 @@ import { useTranslation } from "react-i18next"
 import { GameEngine, type GameRenderContext } from "@luca-game/engine"
 import {
   type CalcrosticState,
-  newGame, setCell, isSolved, isLoss,
+  isSolved,
+  isLoss,
 } from "./calcrostic"
 import type { CalcrosticAction, CalcrosticStats } from "./calcrosticDefinition"
 import { calcrosticDefinition } from "./calcrosticDefinition"
@@ -43,7 +44,7 @@ function CalcrosticBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -72,7 +73,7 @@ function CalcrosticBoard({
       {showOnboard && (
         <div className="cal-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ }
         }}>
           <div className="cal-onboard-inner">
             <strong>{t("games.calcrostic.name", "Calcrostic")}</strong>

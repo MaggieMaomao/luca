@@ -99,7 +99,6 @@ export function useRealTimeController<
     status: 'idle',
   })
   const inputRef = useRef<TInput>({} as TInput)
-  const subscribersRef = useRef<Set<() => void>>(new Set())
 
   // Lazy init: only on first render
   if (stateRef.current === null) {

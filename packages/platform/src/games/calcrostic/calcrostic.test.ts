@@ -1,11 +1,14 @@
 // Calcrostic — logic tests. Guards the solvable cross-sum rebuild.
-import { test, eq, ok, done } from '../_testkit.ts'
+import { test, ok, done } from '../_testkit.ts'
 import { newGame, setCell, isSolved } from './calcrostic.ts'
 
 test('puzzle has both givens and blanks', () => {
   const g = newGame(4, 99)
   let givens = 0, blanks = 0
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) (g.given[r][c] ? givens++ : blanks++)
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    if (g.given[r][c]) givens++
+    else blanks++
+  }
   ok(givens > 0 && blanks > 0, `givens=${givens} blanks=${blanks}`)
 })
 

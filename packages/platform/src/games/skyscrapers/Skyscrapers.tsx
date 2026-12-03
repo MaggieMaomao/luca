@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { GameEngine, type GameRenderContext } from '@luca-game/engine'
 import {
   type SkyscraperState,
-  newPuzzle, setCell, isSolved, isLoss,
+  isSolved,
 } from './skyscrapers'
 import type { SkyscrapersAction, SkyscrapersStats } from './skyscrapersDefinition'
 import { skyscrapersDefinition } from './skyscrapersDefinition'
@@ -46,7 +46,7 @@ function SkyscrapersBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -79,7 +79,7 @@ function SkyscrapersBoard({
       {showOnboard && (
         <div className="sk-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
         }}>
           <div className="sk-onboard-inner">
             <strong>{t('games.skyscrapers.name', 'Skyscrapers')}</strong>

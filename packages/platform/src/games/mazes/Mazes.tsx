@@ -5,7 +5,8 @@ import { useTranslation } from "react-i18next"
 import { GameEngine, type GameRenderContext } from "@luca-game/engine"
 import {
   type MazeState,
-  newGame, move, isSolved, isLoss,
+  isSolved,
+  isLoss,
 } from "./mazes"
 import type { MazeAction, MazeStats } from "./mazesDefinition"
 import { mazesDefinition } from "./mazesDefinition"
@@ -42,7 +43,7 @@ function MazeBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -75,7 +76,7 @@ function MazeBoard({
       {showOnboard && (
         <div className="mz-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ }
         }}>
           <div className="mz-onboard-inner">
             <strong>{t("games.mazes.name", "Mazes")}</strong>

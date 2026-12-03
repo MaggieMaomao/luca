@@ -17,12 +17,15 @@
 //   TConfig — data-driven gameplay config (gravity, elasticity, etc.)
 
 import type { GameMeta, GameStatus, GameHelp } from '../contracts'
+import type { Gesture, ThrowIntent } from './input/PointerSampler'
+import type { ReplayHandle } from './host/ReplayRecorder'
+import type { GameTelemetry } from './host/useRealTimeController'
 
 // ── Real-time events ───────────────────────────────────────────────────────
 
 /** Events the engine surfaces to the renderer / audio / haptics. */
 export type RealTimeEvent =
-  | { kind: 'THROW'; intent: import('./input/PointerSampler').ThrowIntent }
+  | { kind: 'THROW'; intent: ThrowIntent }
   | { kind: 'GOAL' | 'MISS'; payload?: { scoreGained?: number } }
   | { kind: 'CONTACT'; payload: { kind: 'rim' | 'backboard' | 'floor' | 'wall'; impulse: number } }
   | { kind: 'COMBO'; payload: { streak: number; multiplier: number } }
@@ -58,9 +61,9 @@ export interface RealTimeGameConfig {
  *  the gesture engine + any other input sources (keyboard, AI). */
 export interface RealTimeInput {
   /** The latest gesture (if any) being tracked. */
-  gesture?: import('./input/PointerSampler').Gesture
+  gesture?: Gesture
   /** The most recent ThrowIntent produced (if a release happened). */
-  throwIntent?: import('./input/PointerSampler').ThrowIntent
+  throwIntent?: ThrowIntent
   /** Free-form game-specific input (button states, AI moves, etc.). */
   [key: string]: unknown
 }
@@ -125,9 +128,9 @@ export interface RealTimeControllerResult<TState, TInput extends RealTimeInput, 
    *  fn. Used by the host's renderer bridge. */
   onRenderEvent: (cb: (e: RealTimeRenderEvent) => void) => () => void
   /** Replay control. */
-  replay: import('./host/ReplayRecorder').ReplayHandle
+  replay: ReplayHandle
   /** Telemetry: tick count, elapsed time, RNG seed, etc. */
-  telemetry: import('./host/useRealTimeController').GameTelemetry
+  telemetry: GameTelemetry
 }
 
 // Re-export for convenience

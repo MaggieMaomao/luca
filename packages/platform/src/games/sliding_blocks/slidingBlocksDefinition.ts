@@ -4,9 +4,13 @@ import type {
   GameDefinition, GameStats, GameTransition,
 } from '@luca-game/engine'
 import {
-  newSolvedBoard, shuffleBoard, applyMove as applySlide, isSolved,
-  isLoss as isLossBlocks, correctTiles, manhattanDistance, toRows, fromRows,
-  type Board, type SlidingMove, type GridSize,
+  shuffleBoard,
+  applyMove as applySlide,
+  isSolved,
+  isLoss as isLossBlocks,
+  type Board,
+  type SlidingMove,
+  type GridSize,
 } from './slidingBlocks'
 import { getGame } from '../../registry'
 

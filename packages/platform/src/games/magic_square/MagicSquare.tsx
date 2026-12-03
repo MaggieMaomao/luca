@@ -10,8 +10,9 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GameEngine, type GameRenderContext } from '@luca-game/engine'
 import {
-  type MagicSquareState, type Cell,
-  magicConstant, newPuzzle, setCell, isSolved, isLoss,
+  type MagicSquareState,
+  magicConstant,
+  isSolved,
 } from './magicSquare'
 import type { MagicSquareAction, MagicSquareStats } from './magicSquareDefinition'
 import { magicSquareDefinition } from './magicSquareDefinition'
@@ -52,7 +53,7 @@ function MagicSquareBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -93,7 +94,7 @@ function MagicSquareBoard({
       {showOnboard && (
         <div className="ms-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
         }}>
           <div className="ms-onboard-inner">
             <strong>{t('games.magic_square.name', 'Magic Square')}</strong>
@@ -166,7 +167,7 @@ function MagicSquareBoard({
   )
 }
 
-function getRemainingValues(state: MagicSquareState, n: number) {
+function getRemainingValues(state: MagicSquareState, _n: number) {
   const used = new Set<number>()
   for (const c of state.grid) if (c !== 0) used.add(c)
   return { used }

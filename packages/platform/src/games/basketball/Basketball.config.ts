@@ -7,7 +7,7 @@
 // Real-world units throughout: meters (m), meters/second (m/s),
 // meters/second^2 (m/s^2), kilograms (kg), radians (rad).
 
-import { realtime } from '@luca-game/engine'
+import type { realtime } from '@luca-game/engine'
 
 /** Geometry of the court + hoop. Distances in meters. */
 export interface BasketballGeometry {

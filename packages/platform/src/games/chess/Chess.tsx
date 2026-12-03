@@ -4,8 +4,10 @@ import { useState, useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { GameEngine, type GameRenderContext } from "@luca-game/engine"
 import {
-  type ChessState, type Piece,
-  newGame, applyMove, isSolved, isLoss, pieceMoves,
+  type ChessState,
+  isSolved,
+  isLoss,
+  pieceMoves,
 } from "./chess"
 import type { ChessAction, ChessStats } from "./chessDefinition"
 import { chessDefinition } from "./chessDefinition"
@@ -52,7 +54,7 @@ function ChessBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -91,7 +93,7 @@ function ChessBoard({
       {showOnboard && (
         <div className="che-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ }
         }}>
           <div className="che-onboard-inner">
             <strong>{t("games.chess.name", "Chess")}</strong>

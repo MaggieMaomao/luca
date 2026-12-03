@@ -4,7 +4,10 @@ import type {
   GameDefinition, GameStats, GameTransition,
 } from "@luca-game/engine"
 import {
-  type CalcrosticState, newGame, setCell, isSolved, isLoss,
+  type CalcrosticState,
+  newGame,
+  setCell,
+  isSolved,
 } from "./calcrostic"
 import { getGame } from "../../registry"
 

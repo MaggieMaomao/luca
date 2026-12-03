@@ -82,7 +82,7 @@ function KCBoard({ state, ctx }: { state: KnotColoringState; ctx: GameRenderCont
     if (typeof window === "undefined") return false
     try { return window.localStorage.getItem(ONBOARD_KEY) !== "1" } catch { return true }
   })
-  useEffect(() => { if (state.moves > 0 && showOnboard) { setShowOnboard(false); try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {} } }, [state.moves, showOnboard])
+  useEffect(() => { if (state.moves > 0 && showOnboard) { setShowOnboard(false); try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ } } }, [state.moves, showOnboard])
 
   const interactive = !isSolved(state) && !isLoss(state)
   const cycle = (arc: number) => { if (interactive) ctx.dispatch({ type: "CYCLE", payload: { arc } }) }
@@ -95,7 +95,7 @@ function KCBoard({ state, ctx }: { state: KnotColoringState; ctx: GameRenderCont
   return (
     <div className="kc-wrap">
       {showOnboard && (
-        <div className="kc-onboard" onClick={() => { setShowOnboard(false); try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {} }}>
+        <div className="kc-onboard" onClick={() => { setShowOnboard(false); try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ } }}>
           <div className="kc-onboard-inner">
             <strong>{t("games.knot_colouring.name", "Knot Colouring")}</strong>
             <p>{t("games.knot_colouring.onboard", "Click a strand to recolour it. Colour the trefoil so that at every crossing the three strands are either all the same colour or all different — and use at least two colours. (That proves the knot is tricolourable!)")}</p>

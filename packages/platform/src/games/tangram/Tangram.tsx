@@ -7,8 +7,11 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GameEngine, type GameRenderContext } from '@luca-game/engine'
 import {
-  type TangramState, type Piece, type PieceId, type TargetShape,
-  ALL_TARGETS, cellsEqual, pieceMatchesTarget, lockedCount,
+  type TangramState,
+  type Piece,
+  type PieceId,
+  ALL_TARGETS,
+  lockedCount,
 } from './tangram'
 import type { TangramAction, TangramStats } from './tangramDefinition'
 import { tangramDefinition } from './tangramDefinition'
@@ -53,7 +56,7 @@ function TangramBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -98,7 +101,7 @@ function TangramBoard({
       {showOnboard && (
         <div className="tangram-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
         }}>
           <div className="tangram-onboard-inner">
             <strong>{t('games.tangram.name', 'Tangram')}</strong>
@@ -171,7 +174,7 @@ function TangramBoard({
 }
 
 function PieceView({
-  piece, locked, onPointerDown, onPointerMove, onPointerUp, interactive,
+  piece, locked, onPointerDown, onPointerMove, onPointerUp,
 }: {
   piece: Piece
   locked: boolean

@@ -11,7 +11,7 @@
  * (tap to score) so `npm test` is green immediately — replace its logic with
  * your own. See docs/GAME_DEFINITION.md.
  */
-import { mkdirSync, writeFileSync, existsSync, readFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 

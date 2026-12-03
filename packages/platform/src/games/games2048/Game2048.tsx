@@ -24,7 +24,7 @@ function render2048(
   state: Board2048,
   ctx: GameRenderContext<Board2048, Game2048Action, Game2048Stats>,
 ) {
-  return <Board2048 state={state} ctx={ctx} />
+  return <Board2048View state={state} ctx={ctx} />
 }
 
 const game2048FullDefinition = {
@@ -36,7 +36,7 @@ export default function Game2048() {
   return <GameEngine definition={game2048FullDefinition} className="g2048" />
 }
 
-function Board2048({
+function Board2048View({
   state, ctx,
 }: {
   state: Board2048

@@ -4,8 +4,11 @@ import { useState, useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { GameEngine, type GameRenderContext } from "@luca-game/engine"
 import {
-  type SpiderWebState, type NodeId,
-  newGame, move, isSolved, isLoss, canMove,
+  type SpiderWebState,
+  type NodeId,
+  isSolved,
+  isLoss,
+  canMove,
 } from "./spiderWeb"
 import type { SpiderWebAction, SpiderWebStats } from "./spiderWebDefinition"
 import { spiderWebDefinition } from "./spiderWebDefinition"
@@ -50,15 +53,13 @@ function SpiderWebBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
   const interactive = !isSolved(state) && !isLoss(state)
   const total = state.rings * state.spokes
 
-  const spiderPos = nodePos(state.spider, state.rings, state.spokes)
-  const flyPos = nodePos(state.fly, state.rings, state.spokes)
 
   // Build edges from adjacency list
   const edges: Array<[NodeId, NodeId]> = []
@@ -79,7 +80,7 @@ function SpiderWebBoard({
       {showOnboard && (
         <div className="sw-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ }
         }}>
           <div className="sw-onboard-inner">
             <strong>{t("games.spider_web.name", "Spider Web")}</strong>
@@ -100,7 +101,6 @@ function SpiderWebBoard({
       <svg className="sw-svg" viewBox="0 0 300 300" width="300" height="300">
         {/* Spokes */}
         {Array.from({ length: state.spokes }, (_, s) => {
-          const inner = nodePos(s, state.rings, state.spokes)
           const outer = nodePos((state.rings - 1) * state.spokes + s, state.rings, state.spokes)
           return <line key={"sp" + s} x1={150} y1={150} x2={outer.x} y2={outer.y} stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
         })}

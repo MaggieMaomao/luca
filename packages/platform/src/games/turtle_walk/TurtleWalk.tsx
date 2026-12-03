@@ -9,8 +9,12 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GameEngine, type GameRenderContext } from '@luca-game/engine'
 import {
-  type TurtleState, type Direction, type Position, type Command,
-  newPuzzle, predict, isSolved, isLoss, executeCommands, COMMANDS,
+  type TurtleState,
+  type Direction,
+  type Command,
+  isSolved,
+  isLoss,
+  executeCommands,
 } from './turtleWalk'
 import type { TurtleAction, TurtleStats } from './turtleWalkDefinition'
 import { turtleWalkDefinition } from './turtleWalkDefinition'
@@ -56,7 +60,7 @@ function TurtleBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -84,7 +88,7 @@ function TurtleBoard({
       {showOnboard && (
         <div className="tw-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
         }}>
           <div className="tw-onboard-inner">
             <strong>{t('games.turtle_walk.name', 'Turtle Walk')}</strong>

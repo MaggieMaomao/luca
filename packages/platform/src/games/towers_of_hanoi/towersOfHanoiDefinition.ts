@@ -4,9 +4,13 @@ import type {
   GameDefinition, GameStats, GameTransition,
 } from '@luca-game/engine'
 import {
-  newPuzzle, applyMove as applyTowerMove, isSolved, isLoss as isLossHanoi,
-  disksOnC, moveCount, optimalMoveCount, progress,
-  type HanoiState, type Peg, type HanoiMove,
+  newPuzzle,
+  applyMove as applyTowerMove,
+  isSolved,
+  isLoss as isLossHanoi,
+  moveCount,
+  type HanoiState,
+  type HanoiMove,
 } from './towersOfHanoi'
 import { getGame } from '../../registry'
 

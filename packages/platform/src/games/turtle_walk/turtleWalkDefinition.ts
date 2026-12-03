@@ -4,8 +4,11 @@ import type {
   GameDefinition, GameStats, GameTransition,
 } from '@luca-game/engine'
 import {
-  type TurtleState, type Direction, type Position,
-  newPuzzle, predict, isSolved, isLoss,
+  type TurtleState,
+  type Direction,
+  newPuzzle,
+  predict,
+  isSolved,
 } from './turtleWalk'
 import { getGame } from '../../registry'
 

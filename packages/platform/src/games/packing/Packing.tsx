@@ -31,7 +31,7 @@ function PKBoard({ state, ctx }: { state: PackingState; ctx: GameRenderContext<P
   })
   const [sel, setSel] = useState<number | null>(null)
 
-  useEffect(() => { if (state.moves > 0 && showOnboard) { setShowOnboard(false); try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {} } }, [state.moves, showOnboard])
+  useEffect(() => { if (state.moves > 0 && showOnboard) { setShowOnboard(false); try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ } } }, [state.moves, showOnboard])
   useEffect(() => { if (state.moves === 0) setSel(null) }, [state.moves])
 
   const interactive = !isSolved(state) && !isLoss(state)
@@ -54,7 +54,7 @@ function PKBoard({ state, ctx }: { state: PackingState; ctx: GameRenderContext<P
   return (
     <div className="pk-wrap">
       {showOnboard && (
-        <div className="pk-onboard" onClick={() => { setShowOnboard(false); try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {} }}>
+        <div className="pk-onboard" onClick={() => { setShowOnboard(false); try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ } }}>
           <div className="pk-onboard-inner">
             <strong>{t("games.packing.name", "Packing")}</strong>
             <p>{t("games.packing.onboard", "Fit every rectangle into the square with no gaps. Pick a piece from the tray, then click a cell to drop its top-left corner there. Click a placed piece to take it back.")}</p>

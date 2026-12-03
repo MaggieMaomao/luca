@@ -1,9 +1,20 @@
 // Tangram — unit tests.
 
 import {
-  newPuzzle, movePiece, shiftPiece, isSolved, isLoss, lockedCount,
-  translate, cellsEqual, piecesOverlap, anyOverlap, pieceMatchesTarget,
-  SQUARE_TARGET, TRIANGLE_TARGET, PARALLELOGRAM_TARGET, STARTING_PIECES,
+  newPuzzle,
+  movePiece,
+  shiftPiece,
+  isSolved,
+  isLoss,
+  lockedCount,
+  translate,
+  cellsEqual,
+  piecesOverlap,
+  anyOverlap,
+  pieceMatchesTarget,
+  SQUARE_TARGET,
+  TRIANGLE_TARGET,
+  PARALLELOGRAM_TARGET,
 } from './tangram.ts'
 
 let pass = 0, fail = 0
@@ -90,7 +101,6 @@ test('different target selection', () => {
 console.log('\n=== movePiece / shiftPiece ===')
 test('movePiece updates the specified piece only', () => {
   const s = newPuzzle()
-  const before = s.pieces[0].cells
   const next = movePiece(s, 0, [[0, 0], [0, 1], [0, 2]])
   assertEqual(next.pieces[0].cells, [[0, 0], [0, 1], [0, 2]])
   // Other pieces unchanged

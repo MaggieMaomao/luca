@@ -5,7 +5,9 @@ import { useTranslation } from "react-i18next"
 import { GameEngine, type GameRenderContext } from "@luca-game/engine"
 import {
   type ChompState,
-  newGame, isLegal, isSolved, isLoss, isGameOver,
+  isLegal,
+  isSolved,
+  isGameOver,
 } from "./chomp"
 import type { ChompAction, ChompStats } from "./chompDefinition"
 import { chompDefinition } from "./chompDefinition"
@@ -42,7 +44,7 @@ function ChompBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -60,7 +62,7 @@ function ChompBoard({
       {showOnboard && (
         <div className="ch-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ }
         }}>
           <div className="ch-onboard-inner">
             <strong>{t("games.chomp.name", "Chomp")}</strong>

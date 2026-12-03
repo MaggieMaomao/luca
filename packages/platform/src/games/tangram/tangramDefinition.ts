@@ -4,8 +4,14 @@ import type {
   GameDefinition, GameStats, GameTransition,
 } from '@luca-game/engine'
 import {
-  newPuzzle, movePiece as moveT, isSolved, isLoss as isLossTan,
-  lockedCount, ALL_TARGETS, type TangramState, type PieceId, type TargetShape,
+  newPuzzle,
+  movePiece as moveT,
+  isSolved,
+  isLoss as isLossTan,
+  lockedCount,
+  type TangramState,
+  type PieceId,
+  type TargetShape,
 } from './tangram'
 import { getGame } from '../../registry'
 

@@ -4,8 +4,10 @@ import type {
   GameDefinition, GameStats, GameTransition,
 } from '@luca-game/engine'
 import {
-  type MagicSquareState, type Cell,
-  newPuzzle, setCell, isSolved,
+  type MagicSquareState,
+  newPuzzle,
+  setCell,
+  isSolved,
 } from './magicSquare'
 import { getGame } from '../../registry'
 

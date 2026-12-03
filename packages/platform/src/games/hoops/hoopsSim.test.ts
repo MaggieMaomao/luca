@@ -12,7 +12,8 @@ function runShot(ti: ThrowIntent) {
   let s = initHoops()
   s = applyHoops(s, { kind: 'shoot', throw: ti }, e => ev.push(e))
   const afterShoot = s
-  let prev = s, guard = 0
+  let prev: typeof s
+  let guard = 0
   let oc = null as ReturnType<typeof outcomeHoops>
   while (s.status !== 'resolved' && s.status !== 'over' && guard++ < 3000) {
     prev = s

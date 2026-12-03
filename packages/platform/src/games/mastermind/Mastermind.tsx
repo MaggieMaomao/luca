@@ -9,10 +9,15 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GameEngine, type GameRenderContext } from '@luca-game/engine'
 import {
-  type MastermindState, type Code, type Color, type Feedback,
-  COLORS, CODE_LENGTH, MAX_GUESSES,
-  newGame, isSolved, isLoss,
-  scoreGuess,
+  type MastermindState,
+  type Code,
+  type Color,
+  type Feedback,
+  COLORS,
+  CODE_LENGTH,
+  MAX_GUESSES,
+  isSolved,
+  isLoss,
 } from './mastermind'
 import type { MastermindAction, MastermindStats } from './mastermindDefinition'
 import { mastermindDefinition } from './mastermindDefinition'
@@ -57,7 +62,7 @@ function MastermindBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -92,7 +97,7 @@ function MastermindBoard({
       {showOnboard && (
         <div className="mm-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
         }}>
           <div className="mm-onboard-inner">
             <strong>{t('games.mastermind.name', 'Mastermind')}</strong>

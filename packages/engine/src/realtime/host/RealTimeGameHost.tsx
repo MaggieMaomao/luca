@@ -44,7 +44,6 @@ function getSharedRenderer(canvas: HTMLCanvasElement) {
 function setSharedRenderer(canvas: HTMLCanvasElement, renderer: IRendererAdapter, physics: IPhysicsAdapter) {
   sharedCache.set(canvas, { renderer, physics })
 }
-import type { Vector3 } from '../input/PointerSampler'
 
 // ── RealTimeRenderContext ─────────────────────────────────────────────────
 
@@ -267,18 +266,18 @@ export function RealTimeGameHost<
       // for the second mount. The actual destroy happens on
       // unmount (when the component fully leaves the tree).
     }
-  }, [providedRenderer, providedPhysics, initialObjects, initialBodies, ctrl])  // eslint-disable-line react-hooks/exhaustive-deps
+  }, [providedRenderer, providedPhysics, initialObjects, initialBodies, ctrl])   
 
   // Full unmount cleanup: only when the component truly leaves
   // (e.g. the user navigates away from the game).
   useEffect(() => {
     return () => {
       if (rendererRef.current) {
-        try { rendererRef.current.destroy() } catch {}
+        try { rendererRef.current.destroy() } catch { /* ignore */ }
         rendererRef.current = null
       }
       if (physicsRef.current) {
-        try { physicsRef.current.destroy() } catch {}
+        try { physicsRef.current.destroy() } catch { /* ignore */ }
         physicsRef.current = null
       }
     }

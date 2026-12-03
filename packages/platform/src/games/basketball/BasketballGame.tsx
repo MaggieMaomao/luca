@@ -44,7 +44,6 @@ const SPAWN_Y = FLOOR_Y - BALL_R - 4
 // briefly then settles.
 const PLAYER_X = SPAWN_X
 const PLAYER_FOOT_Y = FLOOR_Y
-const PLAYER_LEG_W = 4
 const PLAYER_LEG_H = 22
 const PLAYER_BODY_W = 14
 const PLAYER_BODY_H = 30
@@ -57,7 +56,6 @@ const PLAYER_HAND_X = PLAYER_X + 18
 const PLAYER_HAND_Y_IDLE = PLAYER_SHOULDER_Y + 4   // hand at hip when idle
 // At mid-shot, arm rotates up: hand position parameterised by
 // `shotProgress` in [0,1]. 0 = held-at-hip, 1 = fully extended up.
-const PLAYER_ARM_LEN = 18
 // Player animation: when ball goes alive, animate arm over 0.5s
 const PLAYER_ARM_ANIM_MS = 500
 
@@ -231,7 +229,7 @@ export default function BasketballGame() {
     const d = dragRef.current
     if (!d) return
     dragRef.current = null
-    try { e.currentTarget.releasePointerCapture(e.pointerId) } catch {}
+    try { e.currentTarget.releasePointerCapture(e.pointerId) } catch { /* ignore */ }
     const dx = d.x - d.x0
     const dy = d.y - d.y0
     const dist = Math.hypot(dx, dy)
@@ -313,9 +311,6 @@ export default function BasketballGame() {
 
     let raf = 0
     let lastT = performance.now()
-    const SHOW_GUIDE = true
-    const flipVY = (b: Ball) => { if (b.vy > 0) b.vy = -b.vy * FLOOR_RESTITUTION }
-    const flipVX = (b: Ball, n = 1) => { if (b.vx * n > 0) b.vx = -b.vx * n }
 
     // Backboard = thin vertical plank to the right of the rim.
     // Circle vs AABB collision: push ball out + reflect velocity
@@ -501,7 +496,7 @@ export default function BasketballGame() {
       ctx.stroke()
     }
 
-    const drawAimGuide = (b: Ball, drag: Drag, powerVal: number) => {
+    const drawAimGuide = (_b: Ball, drag: Drag, powerVal: number) => {
       if (!drag) return
       // Predict a few seconds of flight using current aim geometry.
       // Approximate: launches with vertical + horizontal components

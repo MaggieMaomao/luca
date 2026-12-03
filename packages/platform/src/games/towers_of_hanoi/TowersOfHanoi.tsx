@@ -58,7 +58,7 @@ function TowersBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -104,7 +104,7 @@ function TowersBoard({
       {showOnboard && (
         <div className="towers-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
         }}>
           <div className="towers-onboard-inner">
             <strong>{t('games.towers_of_hanoi.name', 'Towers of Hanoi')}</strong>
@@ -127,7 +127,6 @@ function TowersBoard({
         {PEGS.map(peg => {
           const tower = state.pegs[peg]
           const isSelected = selected === peg
-          const topDisk = tower.length > 0 ? tower[tower.length - 1] : null
           const canSelect = tower.length > 0
           return (
             <button

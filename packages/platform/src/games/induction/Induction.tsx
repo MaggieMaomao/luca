@@ -9,7 +9,7 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GameEngine, type GameRenderContext } from '@luca-game/engine'
 import {
-  type InductionState, newState, attempt,
+  type InductionState,
 } from './induction'
 import type { InductionAction, InductionStats } from './inductionDefinition'
 import { inductionDefinition } from './inductionDefinition'
@@ -52,7 +52,7 @@ function InductionBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -85,7 +85,7 @@ function InductionBoard({
       {showOnboard && (
         <div className="induction-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
         }}>
           <div className="induction-onboard-inner">
             <strong>{t('games.induction.name', 'Induction')}</strong>

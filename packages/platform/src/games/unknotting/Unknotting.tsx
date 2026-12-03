@@ -37,7 +37,7 @@ function UKBoard({ state, ctx }: { state: UnknottingState; ctx: GameRenderContex
 
   const dismissOnboard = () => {
     setShowOnboard(false)
-    try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch {}
+    try { window.localStorage.setItem(ONBOARD_KEY, "1") } catch { /* ignore */ }
   }
   useEffect(() => {
     if (state.moves > 0 && showOnboard) dismissOnboard()
@@ -61,7 +61,7 @@ function UKBoard({ state, ctx }: { state: UnknottingState; ctx: GameRenderContex
   const onDown = (id: number) => (e: React.PointerEvent) => {
     if (solved) return
     e.preventDefault()
-    try { (e.currentTarget as Element).setPointerCapture(e.pointerId) } catch {}
+    try { (e.currentTarget as Element).setPointerCapture(e.pointerId) } catch { /* ignore */ }
     setDrag({ id, pt: state.points[id] })
   }
   const onMove = (e: React.PointerEvent) => {

@@ -8,8 +8,11 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GameEngine, type GameRenderContext } from '@luca-game/engine'
 import {
-  type NimState, type NimMove,
-  newNimGame, isGameOver, playerWon, optimalMove, isValidMove,
+  type NimState,
+  isGameOver,
+  playerWon,
+  optimalMove,
+  isValidMove,
 } from './nim'
 import type { NimAction, NimStats } from './nimDefinition'
 import { nimDefinition } from './nimDefinition'
@@ -53,7 +56,7 @@ function NimBoard({
   useEffect(() => {
     if (state.moves > 0 && showOnboard) {
       setShowOnboard(false)
-      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+      try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
     }
   }, [state.moves, showOnboard])
 
@@ -99,7 +102,7 @@ function NimBoard({
       {showOnboard && (
         <div className="nim-onboard" onClick={() => {
           setShowOnboard(false)
-          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch {}
+          try { window.localStorage.setItem(ONBOARD_KEY, '1') } catch { /* ignore */ }
         }}>
           <div className="nim-onboard-inner">
             <strong>{t('games.nim.name', 'Nim')}</strong>

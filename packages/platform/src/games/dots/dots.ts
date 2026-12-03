@@ -21,7 +21,7 @@ export type DotsState = {
   scores: [number, number]
 }
 
-export function newGame(size: number = 6, seed: number = 0): DotsState {
+export function newGame(size: number = 6, _seed: number = 0): DotsState {
   const s = size
   const hLines: boolean[][] = []
   for (let r = 0; r < s; r++) {

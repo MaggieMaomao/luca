@@ -35,7 +35,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs && node scripts/fix-imports.mjs",
     "test": "node --experimental-strip-types src/action/core/core.test.ts",
-    "lint": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint src && tsc --noEmit -p tsconfig.json",
     "clean": "rm -rf dist .tsbuildinfo"
   },
   "peerDependencies": {

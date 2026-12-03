@@ -27,7 +27,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
     "test": "node scripts/run-tests.mjs",
-    "lint": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint src && tsc --noEmit -p tsconfig.json",
     "clean": "rm -rf dist .tsbuildinfo"
   },
   "peerDependencies": {

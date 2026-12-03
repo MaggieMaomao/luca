@@ -8,7 +8,8 @@
 // The physics + rendering are handled by the engine's adapters
 // (MatterAdapter + PixiJSRenderer). This file is pure logic.
 
-import { realtime, type realtime as RT } from '@luca-game/engine'
+import type { realtime} from '@luca-game/engine';
+import { type realtime as RT } from '@luca-game/engine'
 import { defaultBasketballConfig, type BasketballConfig } from './Basketball.config'
 
 // ── State types ────────────────────────────────────────────────────────
@@ -63,9 +64,9 @@ export function initialBasketballState(config: BasketballConfig): BasketballStat
 /** The basketball game's update function. Called every physics tick. */
 export function updateBasketball(
   state: BasketballState,
-  dt: number,
+  _dt: number,
   input: BasketballInput,
-  config: BasketballConfig,
+  _config: BasketballConfig,
 ): BasketballState {
   // If a throw intent arrived, transition the ball to in-flight.
   // The actual velocity application happens via the physics adapter

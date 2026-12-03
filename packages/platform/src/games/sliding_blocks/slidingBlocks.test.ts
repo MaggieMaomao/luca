@@ -3,10 +3,20 @@
 // Run with: node --experimental-strip-types src/games/sliding_blocks/slidingBlocks.test.ts
 
 import {
-  newSolvedBoard, shuffleBoard, applyMove, isSolved, isLoss,
-  correctTiles, manhattanDistance, toRows, fromRows,
-  inBounds, isAdjacent, idxToRc, rcToIdx,
-  type Board, type SlidingMove,
+  newSolvedBoard,
+  shuffleBoard,
+  applyMove,
+  isSolved,
+  isLoss,
+  correctTiles,
+  manhattanDistance,
+  toRows,
+  fromRows,
+  inBounds,
+  isAdjacent,
+  idxToRc,
+  rcToIdx,
+  type Board,
 } from './slidingBlocks.ts'
 
 // ── Test framework ────────────────────────────────────────────
