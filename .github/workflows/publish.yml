@@ -9,12 +9,18 @@ name: Publish to npm
 #
 # Setup:
 #  1. Create an npm account (https://www.npmjs.com/signup)
-#  2. Either:
-#     a. Join the `luca-game` npm org (the maintainer invites you), OR
-#     b. Publish as your own user (will need to rename packages to
-#        @<your-npm-username>/luca-engine etc.)
+#  2. Create the `luca-game` npm organization (https://www.npmjs.com/org/create)
+#     - REQUIRED for an org scope: npm will NOT auto-create the scope on
+#       first publish. Until the org exists, publishing fails with
+#       "403 Forbidden - User <you> not authorized to publish @luca-game/*".
+#       Org creation is free (only private packages cost money).
+#     - Alternative: publish under your own user scope, which requires
+#       renaming the packages to @<your-npm-username>/luca-engine etc.
 #  3. Create an npm access token: https://www.npmjs.com/settings/<you>/tokens
-#     - Type: "Automation" (not "Publish")
+#     - Type: "Automation" (not "Publish"), or a granular token with
+#       "bypass 2FA" enabled
+#     - The account that owns the token must have publish rights on the
+#       `luca-game` scope (org owner / team member with write access)
 #  4. Add the token to GitHub repo secrets:
 #     - https://github.com/MaggieMaomao/luca/settings/secrets/actions
 #     - Name: NPM_TOKEN, Value: <the token>
@@ -46,6 +52,10 @@ on:
 
 permissions:
   contents: write   # needed for `gh release create`
+  id-token: write   # required by `npm publish --provenance` to mint the
+                    # Sigstore OIDC attestation (npm docs: "Give permission
+                    # to mint an ID-token"). Without it the publish fails
+                    # even when the token is correct.
 
 jobs:
   publish:
@@ -109,18 +119,32 @@ jobs:
       - name: Test platform
         run: npm test --workspace=@luca-game/platform
 
+      - name: Check npm publish credentials
+        if: ${{ github.event_name == 'push' }}
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "${NPM_TOKEN}" ]; then
+            echo "::error::The NPM_TOKEN repository secret is not set (or is empty)."
+            echo "::error::Add it here: https://github.com/MaggieMaomao/luca/settings/secrets/actions"
+            echo "::error::Token type: 'Automation' (or a granular token with bypass 2FA)."
+            echo "::error::The npm org 'luca-game' must exist and the token's account must have publish rights on it."
+            exit 1
+          fi
+          echo "NPM_TOKEN is set (length ${#NPM_TOKEN})."
+
       - name: Publish engine (dry run)
         if: ${{ inputs.dry_run == 'true' || github.event_name == 'workflow_dispatch' }}
         run: |
           cd packages/engine
-          npm publish --dry-run --provenance
+          npm publish --dry-run --provenance --access public
         continue-on-error: false
 
       - name: Publish engine
         if: ${{ inputs.dry_run != 'true' && github.event_name == 'push' }}
         run: |
           cd packages/engine
-          npm publish --provenance
+          npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
@@ -128,14 +152,14 @@ jobs:
         if: ${{ inputs.dry_run == 'true' || github.event_name == 'workflow_dispatch' }}
         run: |
           cd packages/platform
-          npm publish --dry-run --provenance
+          npm publish --dry-run --provenance --access public
         continue-on-error: false
 
       - name: Publish platform
         if: ${{ inputs.dry_run != 'true' && github.event_name == 'push' }}
         run: |
           cd packages/platform
-          npm publish --provenance
+          npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
