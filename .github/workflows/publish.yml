@@ -60,7 +60,11 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          # Node 22+ is required: the engine's test script runs TypeScript
+          # directly via `node --experimental-strip-types`, which landed in
+          # Node 22.6. On Node 20 the flag does not exist and the test step
+          # fails before the publish is ever attempted.
+          node-version: '22'
           registry-url: 'https://registry.npmjs.org'
 
       - name: Extract versions from tag

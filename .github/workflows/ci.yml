@@ -1,8 +1,8 @@
 name: CI
 
-# Runs on every push and PR. Validates that the luca monorepo builds
-# and lints cleanly. Tests live in the per-game subdirs and are run
-# separately by smoke tests.
+# Runs on every push and PR. Validates that the luca monorepo builds,
+# lints and tests cleanly. The engine test needs Node 22+ (it runs
+# TypeScript via --experimental-strip-types).
 
 on:
   push:
@@ -21,7 +21,9 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          # Node 22+ is required: the engine's test script runs TypeScript
+          # directly via `node --experimental-strip-types` (Node 22.6+).
+          node-version: '22'
 
       - name: Install
         run: npm install
@@ -37,6 +39,12 @@ jobs:
 
       - name: Lint platform
         run: npm run lint --workspace=@luca-game/platform
+
+      - name: Test engine
+        run: npm test --workspace=@luca-game/engine
+
+      - name: Test platform
+        run: npm test --workspace=@luca-game/platform
 
       - name: Type-check (no emit)
         run: |
