@@ -1,0 +1,21 @@
+luca
+Copyright (C) 2026 The luca authors
+
+This product is licensed under the MIT License. See LICENSE for the full text.
+
+--------------------------------------------------------------------------
+Third-party code
+--------------------------------------------------------------------------
+
+None. This tree contains no vendored or forked third-party source code. The
+published packages (@luca-game/engine and @luca-game/platform) declare every
+runtime dependency in their package.json and ship no bundled third-party code;
+dependents are installed by the consumer.
+
+--------------------------------------------------------------------------
+Trademark
+--------------------------------------------------------------------------
+
+Luca is the name of this project. Third-party names that appear in the
+documentation or in source comments remain the property of their respective
+owners and are used for identification only.
