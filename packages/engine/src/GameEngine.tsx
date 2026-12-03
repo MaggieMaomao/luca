@@ -15,6 +15,7 @@
 
 import { useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+import './GameEngine.css'  // self-contained: ship the HUD styles with the component
 import type {
   GameAction, GameDefinition, GameRenderContext, GameScore, GameStats,
 } from './contracts'
@@ -138,23 +139,24 @@ export function GameEngine<
   return (
     <div className={`game-engine ${className}`}>
       <header className="game-engine-header">
-        <div className="game-engine-stat-block">
+        <div className="game-engine-stat-block game-engine-stat-primary">
           <div className="game-engine-stat-label">{displayedStat.label}</div>
-          <div className="game-engine-stat-value">{displayedStat.value}</div>
+          {/* key re-mounts the value on change, re-triggering the pop animation */}
+          <div className="game-engine-stat-value" key={String(displayedStat.value)}>{displayedStat.value}</div>
         </div>
         <div className="game-engine-stat-block">
           <div className="game-engine-stat-label">{t('games.play.moves', 'Moves')}</div>
-          <div className="game-engine-stat-value">{controller.stats.moves}</div>
+          <div className="game-engine-stat-value" key={String(controller.stats.moves)}>{controller.stats.moves}</div>
         </div>
         <div className="game-engine-stat-block">
           <div className="game-engine-stat-label">{t('games.play.best_score', 'Best')}</div>
-          <div className="game-engine-stat-value">
+          <div className="game-engine-stat-value" key={String(controller.persistedScore?.best ?? 0)}>
             {controller.persistedScore?.best ?? 0}
           </div>
         </div>
         <div className="game-engine-stat-block">
           <div className="game-engine-stat-label">{t('games.play.times_played', 'Plays')}</div>
-          <div className="game-engine-stat-value">
+          <div className="game-engine-stat-value" key={String(controller.persistedScore?.plays ?? 0)}>
             {controller.persistedScore?.plays ?? 0}
           </div>
         </div>
