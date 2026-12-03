@@ -7,7 +7,7 @@ This document explains the design of `@luca-game/engine` and
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│  the host app (consumer app)                                  │
+│  Host app (consumer)                                        │
 │  • Composes luca-game/platform UI on its own routes        │
 │  • Adds authentication, theming, navigation, branding       │
 │  • POSTs completion to its own backend (its choice)         │
@@ -84,7 +84,7 @@ This document explains the design of `@luca-game/engine` and
 
 - **Engine is reusable**: any React app can install `@luca-game/engine`, write a `GameDefinition` for their game, and get the same state machine, keyboard handling, persistence, and help/win UI for free.
 - **Platform is opinionated**: `@luca-game/platform` bundles a curated collection (the 28 Luca games) plus a gallery UI. Apps can use it as-is, or use the engine alone with their own game list.
-- **the host app is one consumer**: it's the first adopter of both packages but does not define either package's API.
+- **A host app is one consumer**: it's the first adopter of both packages but does not define either package's API.
 
 ## Per-game module shape
 
@@ -120,5 +120,5 @@ Both packages start at `0.1.0`. Pre-1.0 means the API may change in
 minor versions. We commit to stabilizing at `1.0.0` once:
 
 - The boundary is stable (no more cross-package moves)
-- At least one production consumer (the host app) is using it
+- At least one production consumer is using it
 - The completion API has shipped to at least one external integration

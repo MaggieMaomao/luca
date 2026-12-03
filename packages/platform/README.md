@@ -14,7 +14,7 @@ A curated collection of 28 games (3 playable today, 25 coming-soon) built on top
 
 - It does not run a server. The `CompletionClient` is an interface; the HTTP endpoint is the consumer's responsibility.
 - It does not handle auth. Consumers inject the actor_id via `getActorId` on `HttpCompletionClient`.
-- It does not include a backend. the host app ships one, but you can implement the server in any language.
+- It does not include a backend. Consumers ship their own, but you can implement the server in any language.
 
 ## Install
 

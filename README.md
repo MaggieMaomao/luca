@@ -8,7 +8,7 @@
 > any kind of puzzle or strategy game in a browser, plus a curated
 > collection of games that use it.
 
-Luca powers [the host app](https://example.com)'s game section
+Luca powers a learning platform's game section
 but is designed to be consumed by any web app. It is **two npm
 packages**:
 
@@ -25,9 +25,9 @@ Games are surprisingly hard to integrate well:
 
 - State machines need to handle win/loss, persistence, keyboard input, and help overlays — these are the same for every game.
 - Apps want to own their theming, auth, and routing.
-- Multiple consumers (the host app, third-party apps, future mobile) want the same games without re-implementing them.
+- Multiple consumers (learning platforms, third-party apps, future mobile) want the same games without re-implementing them.
 
-Luca splits along the line **"things every game needs"** (engine) vs **"the actual games and their gallery"** (platform). the host app is one consumer; other apps can embed either layer.
+Luca splits along the line **"things every game needs"** (engine) vs **"the actual games and their gallery"** (platform). A host app is one consumer; other apps can embed either layer.
 
 ---
 

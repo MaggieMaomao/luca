@@ -112,7 +112,7 @@ The engine fires `useCompletionOnWin()` automatically when a game
 transitions to `won`. The provider's client is called with the
 final state; the result is available via `useCompletionResult()`.
 
-## Implementing an HTTP client (the host app example)
+## Implementing an HTTP client (example)
 
 ```ts
 import type { CompletionClient, CompletionRequest, CompletionResponse } from '@luca-game/platform'

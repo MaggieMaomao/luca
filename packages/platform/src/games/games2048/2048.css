@@ -1,9 +1,9 @@
-/* 2048 — the host app-native visual identity
+/* 2048 — Luca-native visual identity
  *
  * Design philosophy:
- * - Tile colors progress from soft → deep the host app math blue, NOT
+ * - Tile colors progress from soft → deep Luca math blue, NOT
  *   the original 2048 game's warm orange gradient. The blue ties the
- *   game to the the host app brand (math subjects use --c-math) and
+ *   game to the host brand (math subjects use --c-math) and
  *   looks correct in both light AND dark themes.
  * - The board uses a math-blue tint as the "recessed gap" — not --ink.
  *   This keeps the board visibly distinct from empty tiles in both
@@ -12,7 +12,7 @@
  *     - dark mode:   dark math-blue gap with even-darker cells
  * - Number text uses warm yellow (NOT blue, NOT white) for high
  *   contrast against blue tiles in both themes. Yellow is the
- *   the host app mascot accent color (--orange family) — it keeps the
+ *   mascot accent color (--orange family) — it keeps the
  *   game visually distinct from the rest of the page (which is dark
  *   text on light bg) while staying on-brand.
  * - The "2048 tile" is the win state — it gets the orange accent
@@ -139,9 +139,9 @@
   animation: g2048-tile-spawn 200ms ease-out;
 }
 
-/* Tile palette — the host app math blue progression with yellow text
+/* Tile palette — Luca math blue progression with yellow text
  *
- * Tile text uses warm yellow (the the host app mascot accent — --orange
+ * Tile text uses warm yellow (the mascot accent — --orange
  * family) for high contrast against blue tiles in BOTH themes. Yellow
  * is not blue (so the "blue on blue" readability problem is gone)
  * and not white (so no flash when transitioning between tile values).

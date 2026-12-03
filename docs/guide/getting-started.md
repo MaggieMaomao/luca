@@ -2,7 +2,7 @@
 
 Luca is a small, MIT-licensed **game platform** for the browser: a generic
 engine for running games, plus a curated collection that uses it. It powers
-[the host app](https://www.example.com)'s game section but is designed to be
+a learning platform's game section but is designed to be
 consumed by any web app.
 
 It's an npm-workspaces monorepo:

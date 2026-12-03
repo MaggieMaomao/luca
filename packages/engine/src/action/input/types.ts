@@ -2,7 +2,7 @@
 //
 // Ported from luca @luca-game/engine realtime/input (PointerSampler.ts).
 // Pure, dependency-free types shared by the gesture pipeline. Copied into
-// luca so the 3D game is fully decoupled from the luca package.
+// the host app so the 3D game is fully decoupled from the luca package.
 
 /** A single pointer event captured during a drag. */
 export interface PointerSample {
