@@ -18,14 +18,17 @@ the engine is packed and bundled *inside* the platform tarball as a
 node scripts/bundle-platform.mjs /path/to/output/dir
 ```
 
-**Output:** `<output-dir>/luca-game-platform-0.1.0.tgz`
+**Output:** `<output-dir>/luca-game-platform-<version>.tgz`
+
+The version is read from `packages/platform/package.json`, so the tarball name
+always tracks the package version — bumping the version needs no edit here.
 
 **Consumer's package.json:**
 
 ```json
 {
   "dependencies": {
-    "@luca-game/platform": "file:./vendor/luca-game-platform-0.1.0.tgz"
+    "@luca-game/platform": "file:./vendor/luca-game-platform-<version>.tgz"
   }
 }
 ```

@@ -1,6 +1,6 @@
 {
   "name": "@luca-game/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for Luca — let your AI coding agent scaffold, validate, and test games.",
   "type": "module",
   "bin": {

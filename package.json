@@ -1,6 +1,6 @@
 {
   "name": "luca",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Open-source game platform: engine + collection of games. MIT-licensed.",
   "workspaces": [
@@ -10,7 +10,7 @@
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "lint": "eslint . && npm run lint --workspaces --if-present",
-    "clean": "rm -rf packages/*/dist packages/*/.tsbuildinfo docs/.vitepress/dist docs/.vitepress/cache docs/reference",
+    "clean": "rm -rf packages/*/dist packages/*/.tsbuildinfo packages/*/tsconfig.tsbuildinfo docs/.vitepress/dist docs/.vitepress/cache docs/reference",
     "docs:api": "typedoc",
     "docs:dev": "vitepress dev docs",
     "docs:build": "npm run docs:api && vitepress build docs",

@@ -1,6 +1,6 @@
 {
   "name": "@luca-game/engine",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Generic React state machine for running any game. Framework-coupled to React but UI-agnostic.",
   "type": "module",
   "main": "./dist/index.js",

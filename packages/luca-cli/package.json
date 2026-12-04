@@ -1,6 +1,6 @@
 {
   "name": "@luca-game/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Luca dev CLI — validate a game, list games, print the Game contract.",
   "type": "module",
   "bin": {

@@ -4,7 +4,7 @@
 // and from './games/<slug>' for individual games.
 
 // Version
-export const PLATFORM_VERSION = '0.1.0'
+export const PLATFORM_VERSION = '0.1.1'
 
 // React components
 export { default as Gallery } from './Gallery'

@@ -44,7 +44,7 @@ const TOOLS = [
   { name: 'luca_run_tests', description: 'Run the full platform test suite (npm test) and return the summary.', inputSchema: { type: 'object', properties: {} } },
 ]
 
-const server = new Server({ name: 'luca', version: '0.1.0' }, { capabilities: { tools: {} } })
+const server = new Server({ name: 'luca', version: '0.1.1' }, { capabilities: { tools: {} } })
 
 server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: TOOLS }))
 

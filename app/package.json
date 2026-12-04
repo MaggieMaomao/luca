@@ -1,6 +1,6 @@
 {
   "name": "@luca-game/app",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Luca mobile app — Capacitor shell that ships real-time games (basketball, ...) to iOS/Android.",
   "type": "module",
   "private": true,

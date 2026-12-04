@@ -1,6 +1,6 @@
 {
   "name": "@luca-game/platform",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Luca games collection: registry of 28 games (3 playable + 25 coming-soon), gallery UI, completion-check / resolve-steps API.",
   "type": "module",
   "main": "./dist/index.js",
@@ -37,7 +37,7 @@
     "react-router-dom": "^6.0.0 || ^7.0.0"
   },
   "dependencies": {
-    "@luca-game/engine": "0.1.0"
+    "@luca-game/engine": "0.1.1"
   },
   "devDependencies": {
     "@types/matter-js": "^0.20.2",

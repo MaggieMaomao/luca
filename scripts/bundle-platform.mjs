@@ -8,10 +8,13 @@
  *
  * Usage: node scripts/bundle-platform.mjs [output-dir]
  *
- * Output: <output-dir>/luca-game-platform-0.1.0.tgz
+ * Output: <output-dir>/luca-game-platform-<version>.tgz
+ *
+ * The version is read from packages/platform/package.json, so the tarball
+ * name always tracks the package version and never needs a manual edit.
  *
  * The output tarball can be used in another project's package.json:
- *   "@luca-game/platform": "file:./vendor/luca-game-platform-0.1.0.tgz"
+ *   "@luca-game/platform": "file:./vendor/luca-game-platform-<version>.tgz"
  *
  * Engine is bundled inside at node_modules/@luca-game/engine/ inside
  * the platform's extracted directory, so npm/yarn install without
@@ -39,8 +42,13 @@ console.log('  output dir:', outputDir)
 mkdirSync(outputDir, { recursive: true })
 mkdirSync(TMP_DIR, { recursive: true })
 
-const engineTar = join(TMP_DIR, 'luca-game-engine-0.1.0.tgz')
-const platformTarBefore = join(TMP_DIR, 'luca-game-platform-0.1.0.tgz')
+// Tarball names follow the package versions, so a version bump needs no
+// edit here. Consumers (catobigato.com) derive the same name the same way.
+const engineVersion = JSON.parse(readFileSync(join(ENGINE_DIR, 'package.json'), 'utf8')).version
+const platformVersion = JSON.parse(readFileSync(join(PLATFORM_DIR, 'package.json'), 'utf8')).version
+
+const engineTar = join(TMP_DIR, `luca-game-engine-${engineVersion}.tgz`)
+const platformTarBefore = join(TMP_DIR, `luca-game-platform-${platformVersion}.tgz`)
 
 console.log('  packing engine...')
 execSync(`npm pack --pack-destination "${TMP_DIR}"`, { cwd: ENGINE_DIR, stdio: 'inherit' })
@@ -88,7 +96,7 @@ console.log('  moving engine into platform/node_modules/@luca-game/engine...')
 execSync(`mv "${enginePackageDir}" "${platformEngineDest}"`, { stdio: 'inherit' })
 
 // Repack
-const finalTar = join(outputDir, 'luca-game-platform-0.1.0.tgz')
+const finalTar = join(outputDir, `luca-game-platform-${platformVersion}.tgz`)
 console.log('  repacking to', finalTar)
 execSync(`tar -czf "${finalTar}" -C "${extractDir}" package`, { stdio: 'inherit' })
 

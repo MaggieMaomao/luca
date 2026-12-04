@@ -62,5 +62,5 @@ export { STATUS_TRANSITIONS } from './contracts'
 // (RealTimeGameHost, useRealTimeController, etc.).
 export * as realtime from './realtime'
 
-export const ENGINE_VERSION = '0.1.0'
-export const REALTIME_ENGINE_VERSION = '0.1.0'
+export const ENGINE_VERSION = '0.1.1'
+export const REALTIME_ENGINE_VERSION = '0.1.1'
