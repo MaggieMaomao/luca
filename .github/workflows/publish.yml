@@ -7,23 +7,31 @@ name: Publish to npm
 # Why two versions? Each package can be versioned independently. The
 # tag encodes both so a single push publishes both at the right versions.
 #
-# Setup:
-#  1. Create an npm account (https://www.npmjs.com/signup)
-#  2. Create the `luca-game` npm organization (https://www.npmjs.com/org/create)
-#     - REQUIRED for an org scope: npm will NOT auto-create the scope on
-#       first publish. Until the org exists, publishing fails with
-#       "403 Forbidden - User <you> not authorized to publish @luca-game/*".
-#       Org creation is free (only private packages cost money).
-#     - Alternative: publish under your own user scope, which requires
-#       renaming the packages to @<your-npm-username>/luca-engine etc.
-#  3. Create an npm access token: https://www.npmjs.com/settings/<you>/tokens
-#     - Type: "Automation" (not "Publish"), or a granular token with
-#       "bypass 2FA" enabled
-#     - The account that owns the token must have publish rights on the
-#       `luca-game` scope (org owner / team member with write access)
-#  4. Add the token to GitHub repo secrets:
-#     - https://github.com/MaggieMaomao/luca/settings/secrets/actions
-#     - Name: NPM_TOKEN, Value: <the token>
+# Authentication (first one that works):
+#  1. npm trusted publishing (OIDC) - recommended, and the only path that
+#     survives npm's deprecation of direct publishing with bypass-2FA
+#     tokens (January 2027).
+#     Configure on npmjs.com for BOTH packages:
+#       Packages -> @luca-game/engine  -> Settings -> Trusted publishing
+#       Packages -> @luca-game/platform -> Settings -> Trusted publishing
+#     Provider: GitHub Actions
+#       Organization: MaggieMaomao
+#       Repository: luca
+#       Workflow filename: publish.yml
+#     Tick "Allow npm publish" (and "Allow npm dist-tag" if the workflow
+#     should also manage dist-tags). No npm token is stored anywhere.
+#  2. NPM_TOKEN repository secret (fallback): a granular access token with
+#     "bypass 2FA" enabled, scoped to the @luca-game org.
+#       https://github.com/MaggieMaomao/luca/settings/secrets/actions
+#     Name: NPM_TOKEN
+#     The token's account must own the luca-game org scope.
+#
+# The org itself must exist (https://www.npmjs.com/org/create) - npm does
+# not auto-create org scopes on first publish.
+#
+# Re-running a tag is safe: any version that is already on the registry is
+# skipped, so a re-run never dies with EPUBLISHCONFLICT and still reaches
+# the GitHub release step.
 #
 # Usage:
 #  cd packages/engine && npm version 0.1.1
@@ -35,7 +43,8 @@ name: Publish to npm
 # The workflow will:
 #  - Extract engine + platform versions from the tag
 #  - Verify they match package.json
-#  - npm publish each package
+#  - Skip versions that are already published
+#  - npm publish each remaining package (OIDC, falling back to NPM_TOKEN)
 #  - Create a GitHub release with the notes
 
 on:
@@ -51,11 +60,12 @@ on:
         default: false
 
 permissions:
-  contents: write   # needed for `gh release create`
-  id-token: write   # required by `npm publish --provenance` to mint the
-                    # Sigstore OIDC attestation (npm docs: "Give permission
-                    # to mint an ID-token"). Without it the publish fails
-                    # even when the token is correct.
+  contents: write   # needed for gh release create
+  id-token: write   # required for npm trusted publishing (OIDC) and for
+                    # npm publish --provenance to mint the Sigstore
+                    # attestation (npm docs: "Give permission to mint an
+                    # ID-token"). Without it the publish fails even when
+                    # the token is correct.
 
 jobs:
   publish:
@@ -71,23 +81,46 @@ jobs:
         uses: actions/setup-node@v4
         with:
           # Node 22+ is required: the engine's test script runs TypeScript
-          # directly via `node --experimental-strip-types`, which landed in
+          # directly via node --experimental-strip-types, which landed in
           # Node 22.6. On Node 20 the flag does not exist and the test step
           # fails before the publish is ever attempted.
-          node-version: '22'
+          #
+          # Node 24 is used because npm trusted publishing needs npm >= 11.5.1
+          # and OIDC dist-tag management needs npm >= 11.21.0. Node 22 ships
+          # npm 10.x, which supports neither.
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
 
-      - name: Extract versions from tag
+      - name: Ensure a recent npm CLI
+        run: |
+          # setup-node ships npm 11.x; take the latest 11.x so trusted
+          # publishing (>= 11.5.1) and OIDC dist-tag management (>= 11.21.0)
+          # are both available.
+          npm install -g npm@11
+          npm --version
+
+      - name: Extract versions
         id: versions
         run: |
-          TAG="${GITHUB_REF_NAME}"
-          # Strip "luca-v" prefix
-          VERSIONS="${TAG#luca-v}"
-          ENGINE_VERSION="${VERSIONS%-*}"
-          PLATFORM_VERSION="${VERSIONS#*-}"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            # Manual dispatch has no tag in GITHUB_REF_NAME (it holds the
+            # branch), so take the versions from package.json instead.
+            ENGINE_VERSION=$(node -p "require('./packages/engine/package.json').version")
+            PLATFORM_VERSION=$(node -p "require('./packages/platform/package.json').version")
+            echo "dispatch: engine $ENGINE_VERSION, platform $PLATFORM_VERSION"
+          else
+            TAG="${GITHUB_REF_NAME}"
+            # Strip the luca-v prefix
+            VERSIONS="${TAG#luca-v}"
+            ENGINE_VERSION="${VERSIONS%-*}"
+            PLATFORM_VERSION="${VERSIONS#*-}"
+            echo "Tag $TAG -> engine $ENGINE_VERSION, platform $PLATFORM_VERSION"
+          fi
           echo "engine_version=$ENGINE_VERSION" >> "$GITHUB_OUTPUT"
           echo "platform_version=$PLATFORM_VERSION" >> "$GITHUB_OUTPUT"
-          echo "Tag $TAG → engine $ENGINE_VERSION, platform $PLATFORM_VERSION"
+          # Also export them so the later steps can use them as env vars.
+          echo "ENGINE_VERSION=$ENGINE_VERSION" >> "$GITHUB_ENV"
+          echo "PLATFORM_VERSION=$PLATFORM_VERSION" >> "$GITHUB_ENV"
 
       - name: Verify package.json versions
         run: |
@@ -95,12 +128,12 @@ jobs:
           PLATFORM_PKG_VERSION=$(node -p "require('./packages/platform/package.json').version")
           echo "engine pkg.json: $ENGINE_PKG_VERSION"
           echo "platform pkg.json: $PLATFORM_PKG_VERSION"
-          if [ "$ENGINE_PKG_VERSION" != "${{ steps.versions.outputs.engine_version }}" ]; then
-            echo "::error::engine version mismatch: tag=${{ steps.versions.outputs.engine_version }} pkg=$ENGINE_PKG_VERSION"
+          if [ "$ENGINE_PKG_VERSION" != "${ENGINE_VERSION}" ]; then
+            echo "::error::engine version mismatch: tag=${ENGINE_VERSION} pkg=$ENGINE_PKG_VERSION"
             exit 1
           fi
-          if [ "$PLATFORM_PKG_VERSION" != "${{ steps.versions.outputs.platform_version }}" ]; then
-            echo "::error::platform version mismatch: tag=${{ steps.versions.outputs.platform_version }} pkg=$PLATFORM_PKG_VERSION"
+          if [ "$PLATFORM_PKG_VERSION" != "${PLATFORM_VERSION}" ]; then
+            echo "::error::platform version mismatch: tag=${PLATFORM_VERSION} pkg=$PLATFORM_PKG_VERSION"
             exit 1
           fi
 
@@ -119,19 +152,33 @@ jobs:
       - name: Test platform
         run: npm test --workspace=@luca-game/platform
 
+      - name: Check which versions are already published
+        id: published
+        run: |
+          already_published() {
+            if npm view "$1" version >/dev/null 2>&1; then echo true; else echo false; fi
+          }
+          ENGINE_PUBLISHED=$(already_published "@luca-game/engine@${ENGINE_VERSION}")
+          PLATFORM_PUBLISHED=$(already_published "@luca-game/platform@${PLATFORM_VERSION}")
+          echo "engine=$ENGINE_PUBLISHED" >> "$GITHUB_OUTPUT"
+          echo "platform=$PLATFORM_PUBLISHED" >> "$GITHUB_OUTPUT"
+          echo "engine ${ENGINE_VERSION} already published: $ENGINE_PUBLISHED"
+          echo "platform ${PLATFORM_VERSION} already published: $PLATFORM_PUBLISHED"
+
       - name: Check npm publish credentials
         if: ${{ github.event_name == 'push' }}
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           if [ -z "${NPM_TOKEN}" ]; then
-            echo "::error::The NPM_TOKEN repository secret is not set (or is empty)."
-            echo "::error::Add it here: https://github.com/MaggieMaomao/luca/settings/secrets/actions"
-            echo "::error::Token type: 'Automation' (or a granular token with bypass 2FA)."
-            echo "::error::The npm org 'luca-game' must exist and the token's account must have publish rights on it."
-            exit 1
+            echo "::notice::NPM_TOKEN secret is not set - publishing via npm trusted publishing (OIDC)."
+            echo "::notice::If the publish fails with an OIDC error, configure a trusted publisher:"
+            echo "::notice::  npmjs.com -> Packages -> @luca-game/engine and @luca-game/platform"
+            echo "::notice::  -> Settings -> Trusted publishing -> GitHub Actions"
+            echo "::notice::  org: MaggieMaomao, repo: luca, workflow: publish.yml"
+          else
+            echo "NPM_TOKEN is set (length ${#NPM_TOKEN}) - available as a fallback."
           fi
-          echo "NPM_TOKEN is set (length ${#NPM_TOKEN})."
 
       - name: Publish engine (dry run)
         if: ${{ inputs.dry_run == 'true' || github.event_name == 'workflow_dispatch' }}
@@ -140,11 +187,29 @@ jobs:
           npm publish --dry-run --provenance --access public
         continue-on-error: false
 
-      - name: Publish engine
-        if: ${{ inputs.dry_run != 'true' && github.event_name == 'push' }}
+      - name: Publish engine (trusted publishing)
+        id: publish_engine
+        if: ${{ inputs.dry_run != 'true' && github.event_name == 'push' && steps.published.outputs.engine != 'true' }}
         run: |
           cd packages/engine
+          # Trusted publishing: drop setup-node's auth-token placeholder so
+          # npm authenticates with the runner's OIDC identity instead of an
+          # empty bearer token.
+          npm config delete //registry.npmjs.org/:_authToken --location=user || true
           npm publish --provenance --access public
+        continue-on-error: true
+
+      - name: Publish engine (NPM_TOKEN fallback)
+        if: ${{ steps.publish_engine.outcome == 'failure' }}
+        run: |
+          if [ -z "${NPM_TOKEN}" ]; then
+            echo "::error::Trusted publishing failed and no NPM_TOKEN secret is set."
+            echo "::error::Configure a trusted publisher on npmjs.com or add the NPM_TOKEN secret."
+            exit 1
+          fi
+          cd packages/engine
+          npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN" --location=user
+          npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
@@ -155,13 +220,42 @@ jobs:
           npm publish --dry-run --provenance --access public
         continue-on-error: false
 
-      - name: Publish platform
-        if: ${{ inputs.dry_run != 'true' && github.event_name == 'push' }}
+      - name: Publish platform (trusted publishing)
+        id: publish_platform
+        if: ${{ inputs.dry_run != 'true' && github.event_name == 'push' && steps.published.outputs.platform != 'true' }}
         run: |
           cd packages/platform
+          npm config delete //registry.npmjs.org/:_authToken --location=user || true
           npm publish --provenance --access public
+        continue-on-error: true
+
+      - name: Publish platform (NPM_TOKEN fallback)
+        if: ${{ steps.publish_platform.outcome == 'failure' }}
+        run: |
+          if [ -z "${NPM_TOKEN}" ]; then
+            echo "::error::Trusted publishing failed and no NPM_TOKEN secret is set."
+            echo "::error::Configure a trusted publisher on npmjs.com or add the NPM_TOKEN secret."
+            exit 1
+          fi
+          cd packages/platform
+          npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN" --location=user
+          npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Clean up stray dist-tags
+        if: ${{ always() && github.event_name == 'push' }}
+        continue-on-error: true
+        run: |
+          # Removes temporary dist-tags left behind by local tooling.
+          # Needs "Allow npm dist-tag" on the trusted publisher; when it is
+          # not enabled this is a warning, not a failure.
+          for pkg in @luca-game/engine @luca-game/platform; do
+            if npm dist-tag ls "$pkg" 2>/dev/null | grep -q '^ci-probe:'; then
+              echo "Removing stray ci-probe dist-tag from $pkg"
+              npm dist-tag rm "$pkg" ci-probe || echo "::warning::could not remove ci-probe from $pkg"
+            fi
+          done
 
       - name: Create GitHub release
         if: ${{ github.event_name == 'push' }}
