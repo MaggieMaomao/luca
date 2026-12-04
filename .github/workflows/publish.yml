@@ -7,24 +7,20 @@ name: Publish to npm
 # Why two versions? Each package can be versioned independently. The
 # tag encodes both so a single push publishes both at the right versions.
 #
-# Authentication (first one that works):
-#  1. npm trusted publishing (OIDC) - recommended, and the only path that
-#     survives npm's deprecation of direct publishing with bypass-2FA
-#     tokens (January 2027).
-#     Configure on npmjs.com for BOTH packages:
-#       Packages -> @luca-game/engine  -> Settings -> Trusted publishing
-#       Packages -> @luca-game/platform -> Settings -> Trusted publishing
-#     Provider: GitHub Actions
-#       Organization: MaggieMaomao
-#       Repository: luca
-#       Workflow filename: publish.yml
-#     Tick "Allow npm publish" (and "Allow npm dist-tag" if the workflow
-#     should also manage dist-tags). No npm token is stored anywhere.
-#  2. NPM_TOKEN repository secret (fallback): a granular access token with
-#     "bypass 2FA" enabled, scoped to the @luca-game org.
-#       https://github.com/MaggieMaomao/luca/settings/secrets/actions
-#     Name: NPM_TOKEN
-#     The token's account must own the luca-game org scope.
+# Authentication: npm trusted publishing (OIDC) — the only path.
+# There is no npm token anywhere: none in this repo, none in GitHub
+# secrets. Both packages are set to "Require two-factor authentication and
+# disallow bypass 2fa tokens" on npmjs.com, so a long-lived token could not
+# publish even if one were added back.
+#
+# Configure the trusted publisher on npmjs.com for BOTH packages:
+#   Packages -> @luca-game/engine  -> Settings -> Trusted publishing
+#   Packages -> @luca-game/platform -> Settings -> Trusted publishing
+# Provider: GitHub Actions
+#   Organization: MaggieMaomao
+#   Repository: luca
+#   Workflow filename: publish.yml
+# Tick "Allow npm publish" and "Allow npm dist-tag".
 #
 # The org itself must exist (https://www.npmjs.com/org/create) - npm does
 # not auto-create org scopes on first publish.
@@ -44,7 +40,7 @@ name: Publish to npm
 #  - Extract engine + platform versions from the tag
 #  - Verify they match package.json
 #  - Skip versions that are already published
-#  - npm publish each remaining package (OIDC, falling back to NPM_TOKEN)
+#  - npm publish each remaining package via OIDC trusted publishing
 #  - Create a GitHub release with the notes
 
 on:
@@ -192,21 +188,6 @@ jobs:
             echo "::notice::@luca-game/platform@${PLATFORM_VERSION} is already on the registry - skipping the publish."
           fi
 
-      - name: Check npm publish credentials
-        if: ${{ github.event_name == 'push' }}
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          if [ -z "${NPM_TOKEN}" ]; then
-            echo "::notice::NPM_TOKEN secret is not set - publishing via npm trusted publishing (OIDC)."
-            echo "::notice::If the publish fails with an OIDC error, configure a trusted publisher:"
-            echo "::notice::  npmjs.com -> Packages -> @luca-game/engine and @luca-game/platform"
-            echo "::notice::  -> Settings -> Trusted publishing -> GitHub Actions"
-            echo "::notice::  org: MaggieMaomao, repo: luca, workflow: publish.yml"
-          else
-            echo "NPM_TOKEN is set (length ${#NPM_TOKEN}) - available as a fallback."
-          fi
-
       - name: Publish engine (dry run)
         if: ${{ (inputs.dry_run == 'true' || github.event_name == 'workflow_dispatch') && steps.published.outputs.engine != 'true' }}
         run: |
@@ -224,21 +205,6 @@ jobs:
           # empty bearer token.
           npm config delete //registry.npmjs.org/:_authToken --location=user || true
           npm publish --provenance --access public
-        continue-on-error: true
-
-      - name: Publish engine (NPM_TOKEN fallback)
-        if: ${{ steps.publish_engine.outcome == 'failure' }}
-        run: |
-          if [ -z "${NPM_TOKEN}" ]; then
-            echo "::error::Trusted publishing failed and no NPM_TOKEN secret is set."
-            echo "::error::Configure a trusted publisher on npmjs.com or add the NPM_TOKEN secret."
-            exit 1
-          fi
-          cd packages/engine
-          npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN" --location=user
-          npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Publish platform (dry run)
         if: ${{ (inputs.dry_run == 'true' || github.event_name == 'workflow_dispatch') && steps.published.outputs.platform != 'true' }}
@@ -254,21 +220,6 @@ jobs:
           cd packages/platform
           npm config delete //registry.npmjs.org/:_authToken --location=user || true
           npm publish --provenance --access public
-        continue-on-error: true
-
-      - name: Publish platform (NPM_TOKEN fallback)
-        if: ${{ steps.publish_platform.outcome == 'failure' }}
-        run: |
-          if [ -z "${NPM_TOKEN}" ]; then
-            echo "::error::Trusted publishing failed and no NPM_TOKEN secret is set."
-            echo "::error::Configure a trusted publisher on npmjs.com or add the NPM_TOKEN secret."
-            exit 1
-          fi
-          cd packages/platform
-          npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN" --location=user
-          npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Clean up stray dist-tags
         if: ${{ always() && github.event_name == 'push' }}
