@@ -146,6 +146,27 @@ jobs:
       - name: Build platform
         run: npm run build --workspace=@luca-game/platform
 
+      - name: Verify build output
+        run: |
+          # Guard against publishing a package whose dist is truncated or
+          # empty. A stale tsbuildinfo used to make `tsc` skip emitting, so the
+          # registry got a package with CSS assets but no JavaScript at all.
+          # Refuse to publish anything that does not look like a real build.
+          for pkg in engine platform; do
+            dir="packages/${pkg}/dist"
+            if [ ! -f "${dir}/index.js" ]; then
+              echo "::error::${dir}/index.js is missing - refusing to publish"
+              exit 1
+            fi
+            js_count=$(find "${dir}" -name '*.js' | wc -l)
+            dts_count=$(find "${dir}" -name '*.d.ts' | wc -l)
+            echo "${dir}: ${js_count} .js files, ${dts_count} .d.ts files"
+            if [ "${js_count}" -lt 10 ] || [ "${dts_count}" -lt 10 ]; then
+              echo "::error::${dir} looks truncated (${js_count} .js / ${dts_count} .d.ts) - refusing to publish"
+              exit 1
+            fi
+          done
+
       - name: Test engine
         run: npm test --workspace=@luca-game/engine
 
