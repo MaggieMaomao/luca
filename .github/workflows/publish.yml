@@ -164,6 +164,12 @@ jobs:
           echo "platform=$PLATFORM_PUBLISHED" >> "$GITHUB_OUTPUT"
           echo "engine ${ENGINE_VERSION} already published: $ENGINE_PUBLISHED"
           echo "platform ${PLATFORM_VERSION} already published: $PLATFORM_PUBLISHED"
+          if [ "$ENGINE_PUBLISHED" = "true" ]; then
+            echo "::notice::@luca-game/engine@${ENGINE_VERSION} is already on the registry - skipping the publish."
+          fi
+          if [ "$PLATFORM_PUBLISHED" = "true" ]; then
+            echo "::notice::@luca-game/platform@${PLATFORM_VERSION} is already on the registry - skipping the publish."
+          fi
 
       - name: Check npm publish credentials
         if: ${{ github.event_name == 'push' }}
@@ -181,7 +187,7 @@ jobs:
           fi
 
       - name: Publish engine (dry run)
-        if: ${{ inputs.dry_run == 'true' || github.event_name == 'workflow_dispatch' }}
+        if: ${{ (inputs.dry_run == 'true' || github.event_name == 'workflow_dispatch') && steps.published.outputs.engine != 'true' }}
         run: |
           cd packages/engine
           npm publish --dry-run --provenance --access public
@@ -214,7 +220,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Publish platform (dry run)
-        if: ${{ inputs.dry_run == 'true' || github.event_name == 'workflow_dispatch' }}
+        if: ${{ (inputs.dry_run == 'true' || github.event_name == 'workflow_dispatch') && steps.published.outputs.platform != 'true' }}
         run: |
           cd packages/platform
           npm publish --dry-run --provenance --access public
