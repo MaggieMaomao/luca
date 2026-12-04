@@ -11,7 +11,7 @@
 # AGENTS.md — building a Luca game with an AI coding agent
 
 This file is the canonical, unambiguous guide for an AI coding agent adding or
-modifying a game in Luca. Follow it literally. There is
+modifying a game in Luca. Follow it literally. There is also an
 [MCP server](./packages/mcp) that exposes these steps as tools.
 
 ## Ground truth
