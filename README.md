@@ -33,9 +33,25 @@ Luca splits along the line **"things every game needs"** (engine) vs **"the actu
 
 ## Status
 
-**v0.1.0 — public preview.** Both packages are published to the public npm
+**v0.1.1 — public preview.** Both packages are published to the public npm
 registry under the `@luca-game` scope. See the [documentation site](https://maggiemaomao.github.io/luca/)
 for guides and the API reference.
+
+### Who publishes what
+
+Two identities, on purpose:
+
+| | |
+|---|---|
+| Code author (GitHub) | **MaggieMaomao** — every commit in this repository |
+| npm publisher | the **`whereq`** npm account, which administers the `@luca-game` scope |
+| Publishing auth | npm **trusted publishing (OIDC)** from CI — no npm token exists in this repo or in GitHub secrets |
+
+npm usernames cannot be changed after the fact, so the npm account is chosen
+once and kept; the GitHub author identity is a separate concern. Because
+releases are published from CI through trusted publishing, every version on
+the registry is attributed to "GitHub Actions" and ships with provenance — no
+personal npm identity accumulates per version.
 
 ---
 

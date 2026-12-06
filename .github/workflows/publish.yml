@@ -13,6 +13,15 @@ name: Publish to npm
 # disallow bypass 2fa tokens" on npmjs.com, so a long-lived token could not
 # publish even if one were added back.
 #
+# Identity (two names, one project, on purpose):
+#   - Code author on GitHub: MaggieMaomao — every commit in this repo.
+#   - npm publisher: the `whereq` npm account, which administers the
+#     @luca-game scope. npm usernames cannot be changed, so this is the
+#     account the project publishes under.
+# Publishing from CI attributes each version to "GitHub Actions" on the
+# registry and attaches SLSA provenance, so no personal npm identity ends
+# up attached to a published version.
+#
 # Configure the trusted publisher on npmjs.com for BOTH packages:
 #   Packages -> @luca-game/engine  -> Settings -> Trusted publishing
 #   Packages -> @luca-game/platform -> Settings -> Trusted publishing
