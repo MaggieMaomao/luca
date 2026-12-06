@@ -51,18 +51,26 @@ jobs:
           npm run lint --workspace=@luca-game/engine
           npm run lint --workspace=@luca-game/platform
 
-      - name: Verify bundledDependencies
-        # Sanity check: the platform should NOT have @luca-game/engine
-        # as a regular dep that the consumer needs to install
-        # (it'll be bundled on the npm side via the @luca-game/engine
-        # dependency).
+      - name: Verify engine dependency wiring
+        # Sanity check: the published platform must reference
+        # @luca-game/engine, otherwise a consumer gets a package that
+        # cannot run. The engine is a peer dependency (npm 7+ installs it
+        # for the consumer) and a dev dependency (so the workspace build
+        # resolves the local package instead of downloading it).
         run: |
           node -e '
             const pkg = require("./packages/platform/package.json");
             const deps = pkg.dependencies || {};
-            if (!deps["@luca-game/engine"]) {
-              console.error("::error::platform must depend on @luca-game/engine");
+            const peers = pkg.peerDependencies || {};
+            const dev = pkg.devDependencies || {};
+            const range = peers["@luca-game/engine"] || deps["@luca-game/engine"];
+            if (!range) {
+              console.error("::error::platform must reference @luca-game/engine as a dependency or peer dependency");
               process.exit(1);
             }
-            console.log("OK: platform depends on @luca-game/engine", deps["@luca-game/engine"]);
+            if (!dev["@luca-game/engine"]) {
+              console.error("::error::platform must keep @luca-game/engine in devDependencies so the build resolves it");
+              process.exit(1);
+            }
+            console.log("OK: platform references @luca-game/engine", range);
           '
