@@ -1,0 +1,50 @@
+name: Amend v0.1.0 release notes (one-off)
+
+# Temporary workflow: rewrites the body of the "luca v0.1.0" release so it
+# stops pointing at versions that have since been withdrawn from npm.
+# Triggered by a one-off tag, then this file is deleted again.
+
+on:
+  push:
+    tags:
+      - 'notes-*'
+
+permissions:
+  contents: write
+
+jobs:
+  amend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Patch the release body
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BODY: |
+            First public release of the Luca open-source game platform.
+            
+            - @luca-game/engine@0.1.0 - generic React game state machine (MIT)
+            - @luca-game/platform@0.1.0 - game collection, gallery UI, completion-check API (MIT)
+            
+            Install:
+              npm i @luca-game/platform
+            
+            Source: https://github.com/MaggieMaomao/luca
+            
+            ---
+            
+            Update (2026-12-06): the 0.1.0 versions are no longer the current release.
+            
+            - @luca-game/platform@0.1.0 has been withdrawn from npm. The current version
+              is @luca-game/platform@0.1.2, which also moves @luca-game/engine to a
+              peer dependency.
+            - @luca-game/engine@0.1.0 is deprecated in favour of @luca-game/engine@0.1.1.
+              npm will not let it be withdrawn while a published platform version still
+              references the engine package, so it stays listed as deprecated.
+            
+            Current versions:
+              npm i @luca-game/engine@0.1.1
+              npm i @luca-game/platform@0.1.2
+        run: |
+          printf '%s\n' "$BODY" > /tmp/body.md
+          id=$(gh api "repos/${{ github.repository }}/releases/tags/luca-v0.1.0-0.1.0" --jq .id)
+          gh api -X PATCH "repos/${{ github.repository }}/releases/$id" -F body=@/tmp/body.md --jq '.html_url'
