@@ -1,5 +1,22 @@
 name: Deploy docs to GitHub Pages
 
+# GitHub Pages prerequisite (one-time, needs admin on the repo):
+#
+# Pages must be enabled for this repository before the first deploy, and
+# the source has to be "GitHub Actions" (build_type=workflow) to match
+# actions/deploy-pages below. GITHUB_TOKEN cannot enable it - the
+# actions/configure-pages "enablement" option explicitly refuses it and
+# wants a token with the repo scope - so the repo owner runs it once:
+#
+#   gh api --method POST repos/<owner>/<repo>/pages -f build_type=workflow
+#
+# Verify with: gh api repos/<owner>/<repo>/pages
+# (build_type: workflow, html_url: https://maggiemaomao.github.io/luca/)
+#
+# Once that is done this workflow deploys on every push that touches
+# docs/**, packages/**, typedoc.json, package.json or this file, and can
+# also be started by hand with workflow_dispatch.
+
 on:
   push:
     branches: [main]
